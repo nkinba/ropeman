@@ -1,11 +1,11 @@
 ---
 task_category: harness
-status: To-Do
+status: Done
 ---
 
 # TASK-H1-pre-push-private-terms
 
-**상태**: To-Do
+**상태**: Done
 **우선순위**: P1 (2026-11-23: `unit/2026-11-13-01/private-terms-check` 리뷰 W2에서 이월)
 **타입**: Harness
 **맥락**: [`../reviews/2026-11-13-01-review.md`](../reviews/2026-11-13-01-review.md)의 비공개 금지어 검사 절, 하네스 평가 B10
@@ -25,6 +25,6 @@ status: To-Do
 
 ## DoD
 
-- [ ] `--no-verify`로 만든 금지어 커밋, cherry-pick, rebase한 커밋을 push하면 막힌다 (임시 저장소에서 실제 push로 확인)
-- [ ] 목록이 없으면 push에 영향이 없다
-- [ ] `git push --no-verify`는 막을 수 없다는 한계를 스크립트 머리말에 적는다
+- [x] `--no-verify`로 만든 금지어 커밋, cherry-pick, rebase한 커밋을 push하면 막힌다 (임시 저장소에서 실제 push로 확인)
+- [x] 목록이 없으면 push에 영향이 없다
+- [x] `git push --no-verify`는 막을 수 없다는 한계를 스크립트 머리말에 적는다

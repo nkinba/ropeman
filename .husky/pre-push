@@ -1,2 +1,5 @@
-# Found beside this hook, not in the cwd: linked worktrees run the main checkout's hooks
+# Found beside this hook, not in the cwd: linked worktrees run the main checkout's hooks.
+# The private-terms check reads the pushed refs from stdin, so it runs first; the sprint check
+# does not read stdin.
+node "$(dirname "$0")/../scripts/check-private-terms.mjs" --push "$@"
 node "$(dirname "$0")/../scripts/check-sprint-completion.mjs"
