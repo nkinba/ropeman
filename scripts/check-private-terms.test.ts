@@ -301,8 +301,9 @@ describe('check-private-terms --push', () => {
 	};
 	const refLine = (branch: string, localSha = git(repo, 'rev-parse', branch)) =>
 		`refs/heads/${branch} ${localSha} refs/heads/${branch} ${remoteTip(branch)}\n`;
-	const runPush = (input: string) => {
-		const result = spawnSync('node', [script, '--push', 'origin', remote], {
+	const runPush = (input: string, ...remoteArgs: string[]) => {
+		const args = remoteArgs.length > 0 ? remoteArgs : ['origin', remote];
+		const result = spawnSync('node', [script, '--push', ...args], {
 			cwd: repo,
 			env,
 			input,
@@ -348,7 +349,7 @@ describe('check-private-terms --push', () => {
 		});
 
 		expect(result.status).not.toBe(0);
-		expect(result.stderr).toContain(`${sha.slice(0, 7)} notes.md: "acme"`);
+		expect(result.stderr).toContain(`${sha.slice(0, 7)} notes.md:2: "acme"`);
 		expect(remoteTip('feature')).toBe(ZERO);
 	});
 
@@ -368,7 +369,7 @@ describe('check-private-terms --push', () => {
 		const { status, output } = runPush(refLine('feature'));
 
 		expect(status).toBe(1);
-		expect(output).toContain(`${added.slice(0, 7)} notes.md: "acme"`);
+		expect(output).toContain(`${added.slice(0, 7)} notes.md:1: "acme"`);
 	});
 
 	it('blocks a cherry-picked commit that carries a term', () => {
@@ -381,7 +382,7 @@ describe('check-private-terms --push', () => {
 		const { status, output } = runPush(refLine('feature'));
 
 		expect(status).toBe(1);
-		expect(output).toContain(`${picked.slice(0, 7)} notes.md: "acme"`);
+		expect(output).toContain(`${picked.slice(0, 7)} notes.md:1: "acme"`);
 	});
 
 	it('blocks a rebased commit whose conflict resolution adds a term', () => {
@@ -402,7 +403,7 @@ describe('check-private-terms --push', () => {
 		const { status, output } = runPush(refLine('feature'));
 
 		expect(status).toBe(1);
-		expect(output).toContain(`${rebased.slice(0, 7)} README.md: "acme"`);
+		expect(output).toContain(`${rebased.slice(0, 7)} README.md:1: "acme"`);
 	});
 
 	it('blocks a merge commit whose resolution adds a term', () => {
@@ -420,7 +421,7 @@ describe('check-private-terms --push', () => {
 		const { status, output } = runPush(refLine('main'));
 
 		expect(status).toBe(1);
-		expect(output).toContain(`${merge.slice(0, 7)} main.md: "acme"`);
+		expect(output).toContain(`${merge.slice(0, 7)} main.md:2: "acme"`);
 	});
 
 	it('blocks a binary file whose name carries a term', () => {
@@ -442,7 +443,121 @@ describe('check-private-terms --push', () => {
 		const { status, output } = runPush(refLine('feature'));
 
 		expect(status).toBe(1);
-		expect(output).toContain(`${sha.slice(0, 7)} notes.txt: "acme"`);
+		expect(output).toContain(`${sha.slice(0, 7)} notes.txt:1: "acme"`);
+	});
+
+	it('blocks a file listed after a type change in the same commit', () => {
+		rmSync(join(repo, 'README.md'));
+		symlinkSync('elsewhere', join(repo, 'README.md'));
+		writeFileSync(join(repo, 'zz.md'), 'met the acme team\n');
+		git(repo, 'add', 'README.md', 'zz.md');
+		git(repo, 'commit', '-q', '--no-verify', '-m', 'link the readme');
+		const sha = git(repo, 'rev-parse', 'HEAD');
+
+		const { status, output } = runPush(refLine('feature'));
+
+		expect(status).toBe(1);
+		expect(output).toContain(`${sha.slice(0, 7)} zz.md:1: "acme"`);
+	});
+
+	it('blocks a multi-line term completed by a line the commit adds', () => {
+		writeFileSync(join(repo, '.private/blocked-terms.txt'), 'samsung\\s+electronics\n');
+		commit('notes.md', 'met samsung\n');
+		git(repo, 'push', '-q', 'origin', 'feature');
+		const sha = commit('notes.md', 'met samsung\nelectronics today\n');
+
+		const { status, output } = runPush(refLine('feature'));
+
+		expect(status).toBe(1);
+		expect(output).toContain(`${sha.slice(0, 7)} notes.md:1: "samsung\\nelectronics"`);
+	});
+
+	it('blocks an edit to a file that still holds a term the remote already has', () => {
+		commit('notes.md', 'met the acme team\n');
+		git(repo, 'push', '-q', 'origin', 'feature');
+		const sha = commit('notes.md', 'met the acme team\nand more\n');
+
+		const { status, output } = runPush(refLine('feature'));
+
+		expect(status).toBe(1);
+		expect(output).toContain(`${sha.slice(0, 7)} notes.md:1: "acme"`);
+	});
+
+	it('blocks an annotated tag whose message carries a term', () => {
+		git(repo, 'tag', '-a', 'v1', '-m', 'release for acme');
+		const tag = git(repo, 'rev-parse', 'v1');
+
+		const { status, output } = runPush(`refs/tags/v1 ${tag} refs/tags/v1 ${ZERO}\n`);
+
+		expect(status).toBe(1);
+		expect(output).toContain(`${tag.slice(0, 7)} tag: "acme"`);
+	});
+
+	it('blocks a nested tag whose inner tag carries a term', () => {
+		git(repo, 'tag', '-a', 'inner', '-m', 'release for acme');
+		git(repo, '-c', 'advice.nestedTag=false', 'tag', '-a', 'outer', '-m', 'release', 'inner');
+		const inner = git(repo, 'rev-parse', 'inner');
+		const outer = git(repo, 'rev-parse', 'outer');
+
+		const { status, output } = runPush(`refs/tags/outer ${outer} refs/tags/outer ${ZERO}\n`);
+
+		expect(status).toBe(1);
+		expect(output).toContain(`${inner.slice(0, 7)} tag: "acme"`);
+	});
+
+	it('blocks a commit already on one remote when it goes to another as a new branch', () => {
+		const backup = join(root, 'backup.git');
+		git(root, 'init', '-q', '--bare', '-b', 'main', backup);
+		git(repo, 'remote', 'add', 'backup', backup);
+		const sha = commit('notes.md', 'met the acme team\n');
+		git(repo, 'push', '-q', 'origin', 'feature');
+
+		const { status, output } = runPush(
+			`refs/heads/feature ${sha} refs/heads/feature ${ZERO}\n`,
+			'backup',
+			backup
+		);
+
+		expect(status).toBe(1);
+		expect(output).toContain(`${sha.slice(0, 7)} notes.md:1: "acme"`);
+	});
+
+	it('checks every commit of a push to a URL with no configured remote', () => {
+		const mirror = join(root, 'mirror.git');
+		git(root, 'init', '-q', '--bare', '-b', 'main', mirror);
+		const sha = commit('notes.md', 'met the acme team\n');
+		git(repo, 'push', '-q', 'origin', 'feature');
+
+		const { status, output } = runPush(
+			`refs/heads/feature ${sha} refs/heads/feature ${ZERO}\n`,
+			mirror,
+			mirror
+		);
+
+		expect(status).toBe(1);
+		expect(output).toContain(`${sha.slice(0, 7)} notes.md:1: "acme"`);
+	});
+
+	it('blocks a commit whose author name carries a term', () => {
+		writeFileSync(join(repo, 'notes.md'), 'clean\n');
+		git(repo, 'add', 'notes.md');
+		git(repo, 'commit', '-q', '--no-verify', '--author', 'Acme Bot <bot@example.com>', '-m', 'x');
+		const sha = git(repo, 'rev-parse', 'HEAD');
+
+		const { status, output } = runPush(refLine('feature'));
+
+		expect(status).toBe(1);
+		expect(output).toContain(`${sha.slice(0, 7)} author: "Acme"`);
+	});
+
+	it('blocks a pushed branch whose name carries a term', () => {
+		git(repo, 'switch', '-q', '-c', 'acme-prep');
+		commit('notes.md', 'clean\n');
+
+		const { status, output } = runPush(refLine('acme-prep'));
+
+		expect(status).toBe(1);
+		expect(output).toContain('refs/heads/acme-prep ref name: "acme"');
 	});
 
 	it('passes a clean push', () => {
