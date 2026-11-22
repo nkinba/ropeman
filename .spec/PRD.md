@@ -43,7 +43,7 @@ Ropeman은 임의의 코드베이스를 브라우저에서 분석하여 **AI 기
 
 ## 3. 아키텍처 요약
 
-> 상세 디렉토리 구조, 데이터 흐름, ADR → [`ARCH.md`](./ARCH.md)
+> 상세 디렉토리 구조, 데이터 흐름, ADR → [`ARCH.md`](../docs/ARCH.md)
 
 ```
 src/lib/

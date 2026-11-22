@@ -2,7 +2,7 @@
 
 **발견일**: 2026-10-27 ~ 10-28 (Sprint 2026-10-26-01)
 **상태**: 해결
-**관련 태스크**: [`TASK-AG1-rag-baseline`](../tasks/TASK-AG1-rag-baseline.md)
+**관련 태스크**: [`TASK-AG1-rag-baseline`](../tasks/archive/TASK-AG1-rag-baseline.md)
 
 ## 증상
 - `agent/`의 `/query`가 Anthropic API에서 `401 authentication_error: invalid x-api-key`

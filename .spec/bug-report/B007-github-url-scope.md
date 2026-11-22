@@ -2,7 +2,7 @@
 
 **발견일**: 2026-04-16 (Sprint 2026-04-13-01)
 **상태**: 재현 확인 / 근본 원인 조사 필요
-**관련 태스크**: [`TASK-BUG-github-scope-mismatch`](../tasks/TASK-BUG-github-scope-mismatch.md)
+**관련 태스크**: [`TASK-BUG-github-scope-mismatch`](../tasks/archive/TASK-BUG-github-scope-mismatch.md)
 
 ## 증상
 

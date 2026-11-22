@@ -15,12 +15,12 @@ Ropeman의 개발 하네스를 평가한 문서다. 0~10절은 2026-11-09에 한
 
 **평가 오류 정정**
 
-- **main 브랜치 보호가 없다(요약, 4절).** 틀렸다. GitHub ruleset `rule-protect-main`이 2026-03-31부터 있었다. 평가는 클래식 브랜치 보호 API만 조회했는데, 이 API는 ruleset이 있어도 "Branch not protected"를 돌려준다. ruleset은 11/15에 마지막으로 바뀌어서 11/09 당시의 규칙 구성은 확인하지 못했다. 지금은 main의 삭제, force push, 필수 상태 검사 `ci`를 건다. PR 필수 규칙은 없다. 확인: `gh api repos/yoonsooc/ropeman/rules/branches/main`.
+- **main 브랜치 보호가 없다(요약, 4절).** 틀렸다. GitHub ruleset `rule-protect-main`이 2026-03-31부터 있었다. 평가는 클래식 브랜치 보호 API만 조회했는데, 이 API는 ruleset이 있어도 "Branch not protected"를 돌려준다. ruleset은 11/15에 마지막으로 바뀌어서 11/09 당시의 규칙 구성은 확인하지 못했다. 지금은 main의 삭제, force push, 필수 상태 검사 `ci`를 건다. PR 필수 규칙은 없고, 필수 검사는 최신 main 기준(strict)이 아니다. 11/11 기록에는 strict라고 적혀 있어, 11/15 수정 때 풀린 것으로 보인다. 확인: `gh api repos/yoonsooc/ropeman/rules/branches/main`.
 
 **해결**
 
 - **CI 결과를 스프린트 마무리 뒤에야 받는다(요약, 7.3절 A).** 11/11부터 작업 단위마다 `unit/*` 브랜치와 PR을 따로 연다(첫 병합 #37). 그래서 CI가 단위마다 돈다. 11/12부터 단위 PR은 CI를 통과하면 자동 병합된다(#71). pre-push의 마무리 검사는 마무리 전용인 `sprint/*` 브랜치에만 걸린다.
-- **지침이 158줄이고 GEMINI.md가 낡았다(3.3절, 7.3절 D, B8).** 11/15 `48e97fb`에서 기여자용 규칙을 `AGENTS.md`(78줄)로 모았다. `CLAUDE.md`와 `GEMINI.md`는 `@AGENTS.md`로 그것을 불러온다. 메인테이너 절차는 git 밖 `CLAUDE.local.md`로 옮겼다.
+- **지침이 158줄이고 GEMINI.md가 낡았다(3.3절, 7.3절 D, B8).** 11/15 `48e97fb`에서 기여자용 규칙을 `AGENTS.md`(그때 78줄)로 모았다. `CLAUDE.md`와 `GEMINI.md`는 `@AGENTS.md`로 그것을 불러온다. 메인테이너 절차는 git 밖 `CLAUDE.local.md`로 옮겼다.
 - **`agent/`와 edge-proxy 테스트가 CI 밖이다(4절, B5).** 11/15 `ecc788f`에서 `agent/`는 `experiments/`로, `edge-proxy/`는 `workers/`로 옮겼다. CI가 워커 타입 검사와 워커 테스트(workerd)를 돈다. `experiments/`는 폴더마다 따로 실행하는 실험이라 CI 밖에 둔다.
 - **worktree에서 push하면 pre-push가 실패한다(11/23 발견).** main 체크아웃의 hook이 gitignore된 `scripts/check-sprint-completion.mjs`를 현재 폴더 기준으로 불러서, 그 파일이 없는 worktree에서 모듈을 찾지 못했다. ADR-32와 같은 PR에서 스크립트를 공개하고, hook이 자기 위치 기준으로 스크립트를 찾게 바꿨다.
 - **PR #28 병합 전 위험(요약).** #28은 11/09에 병합됐고, 그 뒤 main 병합마다 deploy job이 돈다.

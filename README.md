@@ -168,7 +168,7 @@ experiments/
 
 ## How it is built
 
-One maintainer builds Ropeman with AI coding agents. The sprint records in [.spec/](.spec/README.md) (Korean) keep every review, what it found, and how each finding was fixed. [docs/HARNESS-EVAL.md](docs/HARNESS-EVAL.md) (Korean) evaluates the rules, hooks, and checks the agents work within, and tracks what has changed since.
+One maintainer builds Ropeman with AI coding agents. The sprint records in [.spec/](.spec/README.md) (Korean) keep the review reports, what each review found, and how each finding was fixed. [docs/HARNESS-EVAL.md](docs/HARNESS-EVAL.md) (Korean) evaluates the rules, hooks, and checks the agents work within, and tracks what has changed since.
 
 ## Contributing and security
 

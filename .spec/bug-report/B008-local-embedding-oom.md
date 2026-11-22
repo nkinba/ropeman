@@ -2,7 +2,7 @@
 
 **발견일**: 2026-10-27 (Sprint 2026-10-26-01)
 **상태**: 해결
-**관련 태스크**: [`TASK-AG1-rag-baseline`](../tasks/TASK-AG1-rag-baseline.md)
+**관련 태스크**: [`TASK-AG1-rag-baseline`](../tasks/archive/TASK-AG1-rag-baseline.md)
 
 ## 증상
 - `POST /index`로 `requests@46e939b`(청크 675개)를 색인하던 uvicorn 프로세스가 응답 없이 사라진다

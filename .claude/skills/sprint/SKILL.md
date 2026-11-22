@@ -5,7 +5,7 @@ description: Run or finalize a Ropeman sprint — pick tasks from the PRD roadma
 
 # 스프린트 실행과 마무리 (Ropeman)
 
-일상 작업 주기(단위 브랜치, 커밋 A/B, 리뷰 보고서)는 `CLAUDE.md`에 있다. 이 스킬은 사용자가 스프린트 실행이나 마무리를 요청했을 때만 쓴다.
+일상 작업 주기(단위 브랜치, 커밋 A/B, 리뷰 보고서)는 `.spec/workflow/claude.md`에 있다. 이 스킬은 사용자가 스프린트 실행이나 마무리를 요청했을 때만 쓴다.
 
 ## 실행 규칙
 
