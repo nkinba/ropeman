@@ -1,0 +1,2 @@
+# git merge skips pre-commit, so a merge commit runs the same index check here
+node "$(dirname "$0")/../scripts/check-private-terms.mjs" --staged

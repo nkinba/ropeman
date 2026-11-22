@@ -1,1 +1,5 @@
+# Reads the index before lint-staged starts, because lint-staged runs its tasks at once and
+# prettier rewrites files mid-run. The script is found beside this hook, not in the cwd: linked
+# worktrees run the main checkout's hooks, and a worktree on an older branch lacks the script.
+node "$(dirname "$0")/../scripts/check-private-terms.mjs" --staged
 npx lint-staged

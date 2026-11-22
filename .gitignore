@@ -29,6 +29,7 @@ CLAUDE.local.md
 .husky/pre-push
 scripts/check-sprint-completion.mjs
 scripts/notify.sh
+.private
 
 # IDE
 .vscode/

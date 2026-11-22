@@ -10,3 +10,5 @@ package-lock.json
 # Fixture sources, their truth files and graph.json cite exact lines
 tests/fixtures/graphs/
 tests/fixtures/graphify/ids/
+# Dated sprint records stay as written, and lint-staged would reformat them on every commit
+.spec/
