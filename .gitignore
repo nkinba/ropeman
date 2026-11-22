@@ -19,15 +19,8 @@ test-results/
 !.claude/skills/
 !.claude/commands/
 
-# Maintainer's local workflow (rules in CLAUDE.local.md, kept out of git)
+# Maintainer's private files (.private links to their notes and the private-terms list)
 CLAUDE.local.md
-.claude/skills/catchup/
-.claude/skills/changelog/
-.claude/skills/design-import/
-.claude/skills/sprint/
-.claude/skills/sync/
-.husky/pre-push
-scripts/check-sprint-completion.mjs
 scripts/notify.sh
 .private
 
@@ -49,7 +42,6 @@ bun.lock
 bun.lockb
 
 docs/private
-.spec
 playwright-report
 # Cloudflare Types
 /worker-configuration.d.ts

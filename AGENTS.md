@@ -4,18 +4,19 @@ Guidance for contributors and coding agents working in this repository. Ropeman 
 
 ## Repository layout
 
-| Path                | What it holds                                                                                                       |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `src/`              | SvelteKit app (ropeman.dev). `src/lib/` holds `stores/`, `services/`, `components/`, `types/`, `workers/`, `utils/` |
-| `src/content/docs/` | In-app docs (`en/`, `ko/`), rendered at `/docs`                                                                     |
-| `packages/core/`    | Node extraction core and `ropeman-extract` CLI (not an npm workspace; uses the root dependencies)                   |
-| `bridge/`           | `@ropeman/bridge`: the `ropeman serve`/`map`/`verify` CLI and the local Bridge server                               |
-| `workers/`          | Cloudflare Workers (demo, proxy, share, explore), each with its own `wrangler.<name>.toml`                          |
-| `skill/`            | The agent skill users install (`skill/ropeman/SKILL.md` is the canonical copy)                                      |
-| `scripts/`          | Build, check, and data scripts (gallery pipeline in `scripts/explore/`)                                             |
-| `tests/`            | Playwright E2E specs (`*.spec.ts`) and fixtures, including the hand-labelled graphs in `tests/fixtures/graphs/`     |
-| `experiments/`      | Experiments outside the app, bridge, and workers. Each folder installs and runs on its own                          |
-| `docs/`             | `ARCH.md` (architecture), `adr/` (decision records), `measurements/`                                                |
+| Path                | What it holds                                                                                                                |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `src/`              | SvelteKit app (ropeman.dev). `src/lib/` holds `stores/`, `services/`, `components/`, `types/`, `workers/`, `utils/`          |
+| `src/content/docs/` | In-app docs (`en/`, `ko/`), rendered at `/docs`                                                                              |
+| `packages/core/`    | Node extraction core and `ropeman-extract` CLI (not an npm workspace; uses the root dependencies)                            |
+| `bridge/`           | `@ropeman/bridge`: the `ropeman serve`/`map`/`verify` CLI and the local Bridge server                                        |
+| `workers/`          | Cloudflare Workers (demo, proxy, share, explore), each with its own `wrangler.<name>.toml`                                   |
+| `skill/`            | The agent skill users install (`skill/ropeman/SKILL.md` is the canonical copy)                                               |
+| `scripts/`          | Build, check, and data scripts (gallery pipeline in `scripts/explore/`)                                                      |
+| `tests/`            | Playwright E2E specs (`*.spec.ts`) and fixtures, including the hand-labelled graphs in `tests/fixtures/graphs/`              |
+| `experiments/`      | Experiments outside the app, bridge, and workers. Each folder installs and runs on its own                                   |
+| `docs/`             | `ARCH.md` (architecture), `adr/` (decision records), `measurements/`, `HARNESS-EVAL.md` (how the agent harness is evaluated) |
+| `.spec/`            | The maintainer's sprint records: PRD, tasks, history, review reports, bug catalog (Korean). Start at `.spec/README.md`       |
 
 `docs/ARCH.md` section 1 has the file-by-file map. Read it before a structural change.
 

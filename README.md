@@ -166,6 +166,10 @@ experiments/
 - Firefox and Safari can only read a folder through drag and drop.
 - Browser AI mode needs a browser with WebGPU.
 
+## How it is built
+
+One maintainer builds Ropeman with AI coding agents. The sprint records in [.spec/](.spec/README.md) (Korean) keep the review reports, what each review found, and how each finding was fixed. [docs/HARNESS-EVAL.md](docs/HARNESS-EVAL.md) (Korean) evaluates the rules, hooks, and checks the agents work within, and tracks what has changed since.
+
 ## Contributing and security
 
 Contributions are welcome, and [CONTRIBUTING.md](CONTRIBUTING.md) explains how. Report a vulnerability privately as [SECURITY.md](SECURITY.md) describes, not in a public issue. Bridge releases are listed in [bridge/CHANGELOG.md](bridge/CHANGELOG.md).

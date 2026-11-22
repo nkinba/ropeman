@@ -1,0 +1,2 @@
+# Found beside this hook, not in the cwd: linked worktrees run the main checkout's hooks
+node "$(dirname "$0")/../scripts/check-sprint-completion.mjs"
