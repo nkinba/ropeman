@@ -73,6 +73,6 @@ Node 22. Run `npm ci` once; it also installs the git hooks.
 
 ## Commits and pull requests
 
-- Hooks run on commit (`lint-staged`: ESLint, Prettier, the test-file check). Fix what they report instead of skipping them with `--no-verify`.
+- Hooks run on commit (`lint-staged`: ESLint, Prettier, the test-file check). The pre-commit and commit-msg hooks also run a private-terms check, which does nothing without the maintainer's local term list. Fix what they report instead of skipping them with `--no-verify`.
 - Never commit secrets. `.env`, `.env.local`, and `.dev.vars*` are gitignored; only `*.example` files are tracked. Worker secrets are set with `wrangler secret`, never in a `wrangler.*.toml`.
 - Keep a pull request to one change. Describe why, what changed, and how you verified it (commands and results).
