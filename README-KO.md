@@ -166,6 +166,10 @@ experiments/
 - Firefox와 Safari에서는 폴더를 끌어다 놓는 방법으로만 읽을 수 있습니다.
 - 브라우저 AI 모드는 WebGPU를 지원하는 브라우저가 필요합니다.
 
+## 만드는 방식
+
+Ropeman은 메인테이너 한 명이 AI 코딩 에이전트와 함께 만듭니다. [.spec/](.spec/README.md)의 스프린트 기록에는 리뷰마다 무엇을 찾았고 지적을 어떻게 고쳤는지가 남아 있습니다. [docs/HARNESS-EVAL.md](docs/HARNESS-EVAL.md)는 에이전트가 일하는 규칙, hook, 검사를 평가하고, 그 뒤에 바뀐 것을 계속 적습니다.
+
 ## 기여와 보안
 
 기여 방법은 [CONTRIBUTING.md](CONTRIBUTING.md)(영어)에 있습니다. 보안 취약점은 공개 이슈에 올리지 말고 [SECURITY.md](SECURITY.md)(영어)에 적힌 대로 비공개로 알려 주세요. 브리지 릴리스 내역은 [bridge/CHANGELOG.md](bridge/CHANGELOG.md)(영어)에 있습니다.

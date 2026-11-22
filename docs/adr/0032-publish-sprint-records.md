@@ -1,0 +1,23 @@
+# ADR-32: 스프린트 기록은 저장소에 공개하고, 비공개 문구는 커밋 hook으로 막는다
+
+- **날짜**: 2026-11-23
+- **문제**: PRD, 태스크, history, 리뷰 보고서, 버그 카탈로그는 3/18부터 git 밖(Obsidian 볼트를 가리키는 symlink `.spec`)에 있었다. 공개하면 안 되는 개인 맥락이 섞여 있었기 때문이다. 그 대가가 [하네스 평가](../HARNESS-EVAL.md)에 남아 있다. 마무리 커밋이 빈 커밋이 됐고, 리뷰 보고서를 커밋할 수 없어 커밋 A/B 분리를 한때 접었고, ARCH에만 있던 ADR이 아카이브에서 빠져 유실됐고, worktree와 클라우드 세션에서는 태스크와 PRD가 보이지 않았다. 또 에이전트가 틀린 것을 어떻게 고쳤는지 같은 작업 방식의 근거가 저장소 밖에 있어서 읽는 사람이 볼 수 없었다.
+- **검토 대안**:
+  - (A) 지금처럼 git 밖에 둔다. 비용은 없지만 위 문제가 그대로 남는다.
+  - (B) `.spec`을 별도 private 저장소로 만들고 submodule이나 clone 스크립트로 붙인다. 이력은 생기지만 공개 저장소에서는 여전히 보이지 않고, Google Drive 동기화 폴더 안의 `.git`은 동기화 충돌로 깨질 수 있다.
+  - (C) 공개할 수 있는 기록만 저장소의 `.spec/`으로 옮기고, 나머지(전략, 메모, 학습 노트, 디자인 조사, 보안 감사)는 볼트에 남겨 gitignore한 symlink `.private`로 붙인다. 개인 문구는 가린 뒤 옮기고, 다시 들어오지 않게 커밋 hook이 `.private/blocked-terms.txt`로 검사한다.
+- **결정**: (C).
+  - 옮긴 것: `PRD.md`, `tasks/`, `history/`, `reviews/`(보안 감사 제외), `bug-report/`, `metrics/`의 기준선 문서, `workflow/claude.md`. 하네스 평가는 `docs/HARNESS-EVAL.md`로 옮겨, 평가 뒤에 바뀐 것을 갱신하며 git 이력으로 남긴다. 들어가는 곳은 `.spec/README.md`다.
+  - 옮기기 전에 금지어 목록으로 공개할 파일 전체를 검사해 걸린 줄을 고치거나 지웠다.
+  - `scripts/check-private-terms.mjs`가 pre-commit, commit-msg, pre-merge-commit에서 스테이지 내용, 파일 이름, 커밋 메시지를 검사한다. `.private`가 없으면(기여자, CI) 아무것도 하지 않는다.
+  - 메인테이너 스킬(`catchup`, `changelog`, `sprint`, `sync`, `design-import`)과 `.husky/pre-push`, `scripts/check-sprint-completion.mjs`도 함께 공개한다. 기록이 가리키는 장치를 읽는 사람이 볼 수 있어야 하고, worktree에도 같은 파일이 있어야 하기 때문이다. pre-push는 스크립트를 hook 파일 위치 기준으로 찾게 바꿨다.
+- **기각 이유**:
+  - (A): 하네스 평가가 찾은 문제(빈 마무리 커밋, 리뷰 보고서 미커밋, ADR 유실, worktree에서 안 보이는 메타데이터)가 모두 git 밖에 둔 데서 나왔다.
+  - (B): 이력 문제는 풀지만, 작업 기록을 공개해 근거로 삼는 목적은 풀지 못한다. Drive 안 `.git`의 위험도 있다.
+- **결과**:
+  - `.spec/`의 파일 159개(README 포함)와 `docs/HARNESS-EVAL.md`가 git에 들어왔다. 옮기기 전 2026-11-23 이전의 기록에는 git 이력이 없다.
+  - 앞으로 마무리 커밋에 PRD, 태스크, changelog 변경이 실제로 담긴다.
+  - 금지어 검사는 커밋 hook만 거친다. rebase, cherry-pick, `--no-verify`, PR 본문은 검사하지 않는다. push 범위 검사는 TASK-H1로 남겼다.
+- **재검토 조건**:
+  - 공개된 기록에서 개인 맥락이 발견되면, 금지어 목록과 hook이 놓친 경로부터 고친다. 이미 push된 이력은 지울 수 없으므로 얼마나 퍼졌는지 먼저 본다.
+  - 기여자가 늘어 `.spec/`의 스프린트 기록이 기여자의 작업과 섞이기 시작하면, 메인테이너 기록과 공개 문서의 경계를 다시 정한다.
